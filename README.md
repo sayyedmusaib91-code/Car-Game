@@ -1,4 +1,4 @@
-# 🏎️ Car Clash 3D — Cloud-Connected WebGL Game & Infrastructure
+# Car Clash 3D — Cloud-Connected WebGL Game & Infrastructure
 
 An enterprise-grade, cloud-deployed 3D WebGL car racing application seamlessly integrated with a Python Flask REST backend, PostgreSQL persistent storage, and AWS infrastructure fronted by Nginx with automated SSL/TLS encryption.
 
@@ -7,7 +7,7 @@ An enterprise-grade, cloud-deployed 3D WebGL car racing application seamlessly i
   
 ---
 
-## 🌟 Overview
+## Overview
 
 Car Clash 3D demonstrates end-to-end cloud engineering and full-stack software development by bridging a high-performance Unity WebGL game engine with an enterprise-ready Linux web server architecture. 
 
@@ -15,13 +15,13 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 <img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/14a72338-b41f-4fd3-9944-c95b6e6a8525" />
 <img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/2e5a62eb-a2c6-4791-89df-46c9edf0ddfd" />
-<img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/cb7766fd-a5e7-4cc4-b2c8-e3f331ffa2ac" />
-<img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/5104a9ec-0a05-46ea-b10b-283059658097" />
-<img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/ba323a4f-89aa-40be-a2d8-c07d8ee314f8" />
-<img width="1833" height="891" alt="image" src="https://github.com/user-attachments/assets/2184cbdb-2919-4ea3-88f6-948452643e8b" />
+<img width="1918" height="1072" alt="image" src="https://github.com/user-attachments/assets/8a65bb8a-74c6-4059-9e78-7318c4ce65cb" />
+<img width="1918" height="1072" alt="image" src="https://github.com/user-attachments/assets/4a744b24-c895-4ef2-a2cf-f459a119e53a" />
+<img width="1918" height="1072" alt="image" src="https://github.com/user-attachments/assets/8b9f244a-1018-4530-a7e8-d17289c519ea" />
+
 ---
 
-## 🚀 Key Features
+## Key Features
 
 * **Browser-Native 3D Engine:** Built in Unity using custom C# physics, asset compression, and memory-optimized WebGL compilation for cross-browser gameplay without external plugins.
 * **Authentication & User Sessions:** Secure registration, encrypted login, role-based driver identities, and persistent sessions managed by a Python Flask REST API.
@@ -32,7 +32,7 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 * **Game Engine & Client:** Unity 3D, C#, WebGL Canvas Runtime
 * **Backend Framework:** Python 3, Flask, Gunicorn WSGI Server, Werkzeug Security
@@ -44,7 +44,7 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 ---
 
-## ⚙️ Cloud System Architecture Flow
+## Cloud System Architecture Flow
 
 1. **Client Browser / Player Layer:** The player interacts with the responsive Web HUD and the Unity WebGL Canvas in any modern web browser.
 2. **Secure Transport Layer:** Incoming requests route through HTTPS (Port 443) to the AWS EC2 instance.
@@ -55,7 +55,7 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 * `app.py` — Flask Application Controller & REST API Endpoints
 * `database.py` — PostgreSQL Database Connection & Query Logic
@@ -68,7 +68,7 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 ---
 
-## 🛡️ Production Specifications
+## Production Specifications
 
 * **Operating System:** Ubuntu Server LTS
 * **Process Manager:** Gunicorn WSGI with 3 worker processes
@@ -78,10 +78,10 @@ The project delivers a lag-free, browser-native 3D gaming experience while secur
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Musaib Sayyed**  
 Cloud & DevOps Enthusiast | Computer Science Student  
-* **Portfolio:** https://musaib-portfolio.duckdns.org  
+* **Portfolio:** https://musaib.is-a.dev  
 * **GitHub:** https://github.com/sayyedmusaib91-code
 * **LinkedIn:** https://www.linkedin.com/in/musaib-sayyed
