@@ -2,7 +2,7 @@
 
 An enterprise-grade, cloud-deployed 3D WebGL car racing application seamlessly integrated with a Python Flask REST backend, PostgreSQL persistent storage, and AWS infrastructure fronted by Nginx with automated SSL/TLS encryption.
 
-* **Live Demo:** https://carclash.duckdns.org
+* **Live Demo:** https://car-game-app.onrender.com
 
   
 ---
