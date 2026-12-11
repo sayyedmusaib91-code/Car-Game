@@ -226,6 +226,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            text-decoration: none;
             transition: transform 0.15s ease, filter 0.2s ease;
         }
 
@@ -464,16 +465,22 @@
                             <h2>DRIVER IDENTITY</h2>
                         </div>
 
-                        <!-- Login In-Box Message -->
-                        <div id="loginMsg" class="msg-box"></div>
+                        <!-- Login In-Box Message (Flask Flash Messages + JS Alerts) -->
+                        {% with messages = get_flashed_messages() %}
+                            {% if messages %}
+                                <div id="loginMsg" class="msg-box msg-error" style="display: block;">{{ messages[0] }}</div>
+                            {% else %}
+                                <div id="loginMsg" class="msg-box"></div>
+                            {% endif %}
+                        {% endwith %}
 
                         <div class="social-auth">
-                            <button class="auth-btn btn-google" type="button" onclick="showMsg('loginMsg', 'Google Auth coming soon in build v3.2', true)">
+                            <button class="auth-btn btn-google" type="button" onclick="handleSocialLogin('/login/google', this, 'Connecting to Google...')">
                                 <div class="icon-box"><i class="fab fa-google"></i></div>
                                 <span>Continue with Google</span>
                             </button>
                             
-                            <button class="auth-btn btn-facebook" type="button" onclick="showMsg('loginMsg', 'Facebook Auth coming soon in build v3.2', true)">
+                            <button class="auth-btn btn-facebook" type="button" onclick="handleSocialLogin('/login/facebook', this, 'Connecting to Facebook...')">
                                 <i class="fab fa-facebook-f fb-icon"></i>
                                 <span>Sign in with Facebook</span>
                             </button>
@@ -555,11 +562,21 @@
                 <button title="Settings"><i class="fas fa-gear"></i></button>
                 <button title="Help"><i class="fas fa-question"></i></button>
             </div>
-            <div class="build-tag">v3.1 - WebGL/PC</div>
+            <div class="build-tag">v3.2 - WebGL/PC</div>
         </footer>
     </div>
 
     <script>
+        // Auto-hide Flask flash message after 4 seconds if visible
+        window.addEventListener('DOMContentLoaded', () => {
+            const loginMsg = document.getElementById('loginMsg');
+            if (loginMsg && loginMsg.style.display === 'block') {
+                setTimeout(() => {
+                    loginMsg.style.display = 'none';
+                }, 4000);
+            }
+        });
+
         // Password Visibility Toggle Function
         function togglePassVisibility(inputId, icon) {
             const input = document.getElementById(inputId);
@@ -578,7 +595,6 @@
 
         function toggleFlip() {
             document.getElementById('cardWrapper').classList.toggle('flipped');
-            // Hide previous messages on flip
             document.getElementById('loginMsg').style.display = 'none';
             document.getElementById('regMsg').style.display = 'none';
         }
@@ -593,6 +609,17 @@
             setTimeout(() => {
                 msgBox.style.display = 'none';
             }, 4000);
+        }
+
+        // 0. Google & Facebook OAuth Redirect Handler
+        function handleSocialLogin(routeUrl, btnElement, loadingText) {
+            btnElement.style.opacity = '0.75';
+            btnElement.style.pointerEvents = 'none';
+            const labelSpan = btnElement.querySelector('span');
+            if (labelSpan) {
+                labelSpan.innerText = loadingText;
+            }
+            window.location.href = routeUrl;
         }
 
         // 1. Guest Login Handler
@@ -661,7 +688,6 @@
                     document.getElementById('loginUsername').value = username;
                     document.getElementById('loginPassword').value = '';
                     
-                    // 1.5s message show karne ke baad automatically login side flip karega
                     setTimeout(() => {
                         toggleFlip();
                         showMsg('loginMsg', 'Account ready! Please Login.', false);
