@@ -1,5 +1,6 @@
 Flask
 psycopg2-binary
 gunicorn
-Flask-CorsAuthlib
+Flask-Cors
+Authlib
 requests
